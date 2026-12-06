@@ -1,0 +1,737 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090303">
+<title>Chilli Hub V14</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --red: #ff263b;
+  --red2: #a90018;
+  --black: #080303;
+  --white: #fff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 15px;
+  background:
+    radial-gradient(ellipse at 50% 0%, #4b0710 0%, transparent 48%),
+    radial-gradient(ellipse at 100% 100%, #35050b 0%, transparent 45%),
+    #080303;
+  color: white;
+  font-family: Inter, sans-serif;
+}
+
+/* BACKGROUND EFFECTS */
+.background-glow {
+  position: fixed;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  background: #e5092d;
+  filter: blur(160px);
+  opacity: .13;
+  pointer-events: none;
+  animation: glowMove 8s ease-in-out infinite alternate;
+}
+
+@keyframes glowMove {
+  from { transform: translate(-100px,-80px) scale(.8); }
+  to { transform: translate(120px,100px) scale(1.3); }
+}
+
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  bottom: -20px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ff4358;
+  box-shadow: 0 0 12px #ff263b;
+  animation: rise linear infinite;
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-110vh) translateX(60px);
+    opacity: 0;
+  }
+}
+
+/* LOADING SCREEN */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background:
+    radial-gradient(circle at center, #36040c, #080303 70%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  transition: opacity .8s ease, visibility .8s ease;
+}
+
+.loader.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-logo {
+  width: 125px;
+  height: 125px;
+  border-radius: 35px;
+  display: grid;
+  place-items: center;
+  font-size: 65px;
+  background: linear-gradient(145deg,#3b080f,#100305);
+  border: 1px solid #ff344d;
+  box-shadow: 0 0 35px #ff183b55, inset 0 0 25px #ff183b22;
+  animation: loaderFloat 2s ease-in-out infinite;
+}
+
+@keyframes loaderFloat {
+  50% { transform: translateY(-12px) scale(1.04); }
+}
+
+.loader-ring {
+  position: absolute;
+  width: 155px;
+  height: 155px;
+  border: 2px solid transparent;
+  border-top-color: #ff263b;
+  border-bottom-color: #ff263b;
+  border-radius: 50%;
+  animation: spin 2s linear infinite;
+}
+
+.loader-ring.two {
+  width: 180px;
+  height: 180px;
+  border-top-color: transparent;
+  border-right-color: #9e0a20;
+  border-bottom-color: transparent;
+  animation: spin 4s linear infinite reverse;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loader-title {
+  margin-top: 35px;
+  font-family: Orbitron, sans-serif;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  background: linear-gradient(90deg,#fff,#ff4358,#fff);
+  background-size: 200%;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: shimmer 2s linear infinite;
+}
+
+@keyframes shimmer {
+  to { background-position: 200%; }
+}
+
+.loader-sub {
+  margin-top: 12px;
+  color: #b98990;
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+.loader-track {
+  width: 190px;
+  height: 4px;
+  margin-top: 30px;
+  background: #361018;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.loader-progress {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg,#a90018,#ff5268);
+  box-shadow: 0 0 15px #ff263b;
+  animation: loading 2.2s ease forwards;
+}
+
+@keyframes loading { to { width: 100%; } }
+
+/* MAIN CARD */
+.container {
+  width: 100%;
+  max-width: 440px;
+  position: relative;
+  padding: 35px 27px 28px;
+  border-radius: 25px;
+  background: linear-gradient(145deg,#18090d,#0c0507 65%,#190609);
+  border: 1px solid #76202c;
+  box-shadow:
+    0 25px 80px #000b,
+    0 0 45px #e5092d18,
+    inset 0 1px 0 #ffffff12;
+  animation: cardEnter 1s cubic-bezier(.2,.8,.2,1) both;
+  isolation: isolate;
+}
+
+@keyframes cardEnter {
+  from { opacity: 0; transform: translateY(35px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.container::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 25px;
+  padding: 1px;
+  background: linear-gradient(120deg,#ff263b,#390711,#a90018,#ff5365);
+  background-size: 300% 300%;
+  animation: borderFlow 6s linear infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes borderFlow {
+  to { background-position: 300% 0; }
+}
+
+.top-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 27px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: linear-gradient(145deg,#7e0b1e,#26050b);
+  border: 1px solid #e92b43;
+  font-size: 23px;
+  box-shadow: 0 0 18px #ff263b33;
+  animation: iconPulse 3s ease-in-out infinite;
+}
+
+@keyframes iconPulse {
+  50% { box-shadow: 0 0 28px #ff263b77; }
+}
+
+.brand-name {
+  font-family: Orbitron, sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.brand-version {
+  font-size: 9px;
+  color: #ff6879;
+  margin-top: 5px;
+  letter-spacing: 2px;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #a7e8b8;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #36e77a;
+  box-shadow: 0 0 12px #36e77a;
+  animation: blink 1.4s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: .3; transform: scale(.7); }
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.heading h1 {
+  font-family: Orbitron, sans-serif;
+  font-size: clamp(23px, 6vw, 30px);
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: white;
+  text-shadow: 0 0 25px #ff263b55;
+}
+
+.heading h1 span {
+  color: #ff344d;
+}
+
+.heading p {
+  margin-top: 11px;
+  font-size: 10px;
+  color: #a88b90;
+  letter-spacing: 2.5px;
+}
+
+/* KEY PANEL */
+.key-panel {
+  padding: 17px;
+  background: linear-gradient(145deg,#260910,#110609);
+  border: 1px solid #68202c;
+  border-radius: 17px;
+  position: relative;
+  overflow: hidden;
+  transition: .35s ease;
+}
+
+.key-panel:hover {
+  border-color: #ff344d;
+  box-shadow: 0 0 25px #ff263b20;
+  transform: translateY(-3px);
+}
+
+.key-panel::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(90deg,transparent,#ff52651b,transparent);
+  transform: skewX(-20deg);
+  animation: sweep 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes sweep {
+  50%,100% { left: 150%; }
+}
+
+.key-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 13px;
+}
+
+.key-label {
+  color: #d7b7bc;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.mini-timer {
+  color: #ff7180;
+  background: #ff263b14;
+  border: 1px solid #a72a3c66;
+  border-radius: 7px;
+  padding: 6px 8px;
+  font-family: Orbitron, sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 0 12px #ff263b13;
+}
+
+.key-display {
+  width: 100%;
+  min-width: 0;
+  padding: 14px 12px;
+  border-radius: 10px;
+  background: #080304;
+  border: 1px solid #4d1922;
+  color: #fff;
+  outline: none;
+  font-family: Orbitron, sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .5px;
+  text-align: center;
+  transition: .3s;
+}
+
+.key-display:focus {
+  border-color: #ff344d;
+  box-shadow: 0 0 15px #ff263b22;
+}
+
+/* COPY BUTTON */
+.copy-button {
+  position: relative;
+  width: 100%;
+  height: 53px;
+  margin-top: 17px;
+  overflow: hidden;
+  border: 1px solid #ff6879;
+  border-radius: 12px;
+  background: linear-gradient(110deg,#87091e,#f21f3d,#9e071e);
+  background-size: 200% 100%;
+  color: white;
+  font-family: Orbitron, sans-serif;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  cursor: pointer;
+  box-shadow: 0 8px 25px #e5092d35;
+  transition: transform .25s, box-shadow .25s;
+  animation: buttonGradient 5s linear infinite;
+}
+
+@keyframes buttonGradient {
+  to { background-position: 200% 0; }
+}
+
+.copy-button::before {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: -50%;
+  width: 35%;
+  height: 300%;
+  background: #ffffff30;
+  transform: rotate(25deg);
+  animation: buttonShine 4s ease-in-out infinite;
+}
+
+@keyframes buttonShine {
+  50%,100% { left: 130%; }
+}
+
+.copy-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px #ff263b66;
+}
+
+.copy-button:active {
+  transform: scale(.97);
+}
+
+.copy-button span {
+  position: relative;
+  z-index: 1;
+}
+
+.footer {
+  margin-top: 25px;
+  padding-top: 17px;
+  border-top: 1px solid #ffffff10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #806b70;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.footer strong {
+  color: #ff5368;
+  font-weight: 700;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 200;
+  transform: translate(-50%, 25px);
+  opacity: 0;
+  pointer-events: none;
+  padding: 13px 20px;
+  border-radius: 11px;
+  border: 1px solid #ff5265;
+  background: #20070d;
+  color: white;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  box-shadow: 0 0 25px #ff263b44;
+  transition: .35s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%,0);
+}
+
+@media(max-width:380px) {
+  .container { padding: 27px 17px 23px; }
+  .key-display { font-size: 9px; }
+  .brand-name { font-size: 10px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-glow"></div>
+<div class="particles" id="particles"></div>
+
+<!-- LOADING -->
+<div class="loader" id="loader">
+  <div style="position:relative;display:grid;place-items:center">
+    <div class="loader-ring"></div>
+    <div class="loader-ring two"></div>
+    <div class="loader-logo">🌶️</div>
+  </div>
+  <div class="loader-title">CHILLI HUB V14</div>
+  <div class="loader-sub">PREMIUM KEY SYSTEM</div>
+  <div class="loader-track">
+    <div class="loader-progress"></div>
+  </div>
+</div>
+
+<!-- MAIN WEBSITE -->
+<main class="container">
+
+  <div class="top-line">
+    <div class="brand">
+      <div class="brand-icon">🌶️</div>
+      <div>
+        <div class="brand-name">CHILLI HUB</div>
+        <div class="brand-version">VERSION 14.0</div>
+      </div>
+    </div>
+
+    <div class="status">
+      <span class="status-dot"></span>
+      SYSTEM ONLINE
+    </div>
+  </div>
+
+  <div class="heading">
+    <h1>Chilli Hub <span>V14</span></h1>
+    <p>YOUR PERSONAL KEY SYSTEM</p>
+  </div>
+
+  <section class="key-panel">
+    <div class="key-header">
+      <div class="key-label">YOUR PERSONAL KEY</div>
+      <div class="mini-timer" id="miniTimer">24:00:00</div>
+    </div>
+
+    <input
+      class="key-display"
+      id="key"
+      type="text"
+      readonly
+      aria-label="Your personal key"
+    >
+  </section>
+
+  <button class="copy-button" id="copyButton" type="button">
+    <span>▣ &nbsp; COPY KEY</span>
+  </button>
+
+  <div class="footer">
+    <span>POWERED BY <strong>CHILLI HUB</strong></span>
+    <span>V14.0 · 2026</span>
+  </div>
+
+</main>
+
+<div class="toast" id="toast">✓ KEY COPIED SUCCESSFULLY</div>
+
+<script>
+"use strict";
+
+/* KEY SETTINGS */
+const PREFIX = "ChilliV14HubKey";
+const MIDDLE = "huy1077";
+const DURATION = 24 * 60 * 60 * 1000;
+const STORAGE = "chilliV14HubKeyData";
+
+/* GENERATE RANDOM KEY */
+function randomChars(length) {
+  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  const values = new Uint32Array(length);
+
+  if (window.crypto && crypto.getRandomValues) {
+    crypto.getRandomValues(values);
+  } else {
+    for (let i = 0; i < length; i++) {
+      values[i] = Math.floor(Math.random() * 100000);
+    }
+  }
+
+  return Array.from(values, value =>
+    chars[value % chars.length]
+  ).join("");
+}
+
+function createKey() {
+  return PREFIX + "_" +
+    randomChars(12) + "_" +
+    MIDDLE + "_" +
+    randomChars(14);
+}
+
+function validKey(key) {
+  return typeof key === "string" &&
+    /^ChilliV14HubKey_[A-Z0-9]{12}_huy1077_[A-Z0-9]{14}$/.test(key);
+}
+
+/* LOCAL STORAGE */
+function getData() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE));
+  } catch (error) {
+    return null;
+  }
+}
+
+function renewKey() {
+  const data = {
+    key: createKey(),
+    createdAt: Date.now()
+  };
+
+  try {
+    localStorage.setItem(STORAGE, JSON.stringify(data));
+  } catch (error) {
+    // The key still works for this open page if storage is unavailable.
+  }
+
+  return data;
+}
+
+/* TIMER */
+function updateTimer() {
+  let data = getData();
+
+  if (
+    !data ||
+    !validKey(data.key) ||
+    !Number.isFinite(data.createdAt) ||
+    data.createdAt > Date.now() ||
+    Date.now() - data.createdAt >= DURATION
+  ) {
+    data = renewKey();
+  }
+
+  document.getElementById("key").value = data.key;
+
+  const remaining = Math.max(
+    0,
+    DURATION - (Date.now() - data.createdAt)
+  );
+
+  const hours = Math.floor(remaining / 3600000);
+  const minutes = Math.floor((remaining % 3600000) / 60000);
+  const seconds = Math.floor((remaining % 60000) / 1000);
+
+  document.getElementById("miniTimer").textContent =
+    String(hours).padStart(2, "0") + ":" +
+    String(minutes).padStart(2, "0") + ":" +
+    String(seconds).padStart(2, "0");
+}
+
+/* COPY KEY */
+async function copyKey() {
+  const input = document.getElementById("key");
+  const key = input.value;
+  const toast = document.getElementById("toast");
+
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(key);
+    } else {
+      input.focus();
+      input.select();
+      input.setSelectionRange(0, key.length);
+
+      const successful = document.execCommand("copy");
+      if (!successful) throw new Error("Copy failed");
+    }
+
+    toast.textContent = "✓ KEY COPIED SUCCESSFULLY";
+  } catch (error) {
+    toast.textContent = "PLEASE SELECT AND COPY THE KEY";
+  }
+
+  toast.classList.add("show");
+
+  setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2200);
+}
+
+document.getElementById("copyButton")
+  .addEventListener("click", copyKey);
+
+/* FLOATING PARTICLES */
+function createParticles() {
+  const holder = document.getElementById("particles");
+
+  for (let i = 0; i < 28; i++) {
+    const particle = document.createElement("span");
+    particle.className = "particle";
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.animationDuration = (7 + Math.random() * 12) + "s";
+    particle.style.animationDelay = (-Math.random() * 15) + "s";
+    particle.style.opacity = 0.2 + Math.random() * 0.7;
+    particle.style.transform = "scale(" + (0.5 + Math.random()) + ")";
+    holder.appendChild(particle);
+  }
+}
+
+/* START */
+createParticles();
+updateTimer();
+setInterval(updateTimer, 1000);
+
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    document.getElementById("loader").classList.add("hide");
+  }, 2400);
+});
+</script>
+
+</body>
+</html>
